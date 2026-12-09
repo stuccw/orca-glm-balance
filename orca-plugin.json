@@ -1,0 +1,105 @@
+{
+  "manifestVersion": 2,
+  "id": "glm-balance",
+  "name": "GLM Balance",
+  "version": "0.1.1",
+  "description": "Track Zhipu BigModel (GLM) standard API key balance in Orca's status bar and sidebar.",
+  "icon": "images/icon.png",
+  "cover": {
+    "path": "images/cover.jpg",
+    "alt": "GLM Balance cover showing BigModel API balance monitor and status bar badge"
+  },
+  "screenshots": [
+    {
+      "path": "images/screenshot.png",
+      "alt": "GLM Balance sidebar panel showing available CNY balance breakdown and live status bar",
+      "caption": "GLM Balance panel and live status bar indicator",
+      "theme": "light"
+    }
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "kenchen",
+    "url": "https://github.com/stuccw"
+  },
+  "repository": "https://github.com/stuccw/orca-glm-balance",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "glm-balance",
+        "title": "GLM Balance",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "glm-balance.refresh",
+        "title": "GLM Balance: Refresh now"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "balance",
+        "text": "GLM --",
+        "icon": "gauge",
+        "tone": "neutral",
+        "tooltip": "GLM Balance: click to refresh, or open GLM Balance in the right sidebar to configure API key.",
+        "command": "glm-balance.refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "endpoint",
+        "title": "BigModel host",
+        "description": "Host used to query Zhipu BigModel account balance.",
+        "type": "string",
+        "default": "open.bigmodel.cn",
+        "enum": [
+          "open.bigmodel.cn",
+          "www.bigmodel.cn"
+        ],
+        "enumLabels": [
+          "open.bigmodel.cn (Default)",
+          "www.bigmodel.cn"
+        ]
+      },
+      {
+        "key": "refreshIntervalSeconds",
+        "title": "Refresh interval (seconds)",
+        "description": "How often the background worker refreshes your BigModel account balance.",
+        "type": "integer",
+        "default": 300,
+        "minimum": 30,
+        "maximum": 86400
+      },
+      {
+        "key": "lowBalanceThreshold",
+        "title": "Low balance warning threshold (CNY)",
+        "description": "Highlight the status bar item in warning tone when available balance is below this amount. Set 0 to disable.",
+        "type": "number",
+        "default": 10,
+        "minimum": 0,
+        "maximum": 1000000
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
